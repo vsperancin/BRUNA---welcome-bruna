@@ -2,351 +2,56 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bem-vinda, Bruna — IA de Verdade</title>
-<meta name="description" content="Portal cinematográfico de boas-vindas à Bruna, dona da IA local mais braba do pedaço.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bem-vinda, Bruna</title>
+<meta name="description" content="Portal de boas-vindas à Bruna, dona da IA local.">
+<meta name="theme-color" content="#050216">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --bg-1: #050216;
-    --bg-2: #0d0426;
-    --bg-3: #1a0a3d;
-    --accent-1: #ff006e;
-    --accent-2: #00f5ff;
-    --accent-3: #ffbe0b;
-    --text: #f8f7ff;
-    --muted: #b8b5d4;
-  }
-
-  html, body {
-    height: 100%;
-    width: 100%;
-    background: var(--bg-1);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    overflow-x: hidden;
-    cursor: default;
-  }
-
-  /* Fundo animado: partículas + gradiente cósmico */
-  .cosmos {
-    position: fixed; inset: 0; z-index: -2;
-    background:
-      radial-gradient(ellipse at 20% 10%, rgba(255,0,110,0.25), transparent 50%),
-      radial-gradient(ellipse at 80% 80%, rgba(0,245,255,0.20), transparent 50%),
-      radial-gradient(ellipse at 50% 50%, rgba(255,190,11,0.10), transparent 60%),
-      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
-    animation: cosmosShift 20s ease-in-out infinite alternate;
-  }
-
-  @keyframes cosmosShift {
-    0%   { transform: scale(1) rotate(0deg); }
-    50%  { transform: scale(1.05) rotate(0.5deg); }
-    100% { transform: scale(1) rotate(-0.5deg); }
-  }
-
-  /* Estrelas */
-  .stars {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  }
-  .star {
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-    opacity: 0;
-    animation: twinkle 4s ease-in-out infinite;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0; transform: scale(0.5); }
-    50%      { opacity: 1; transform: scale(1); }
-  }
-
-  /* Cursor personalizado (opcional) */
-  .glow {
-    position: fixed; pointer-events: none; z-index: 999;
-    width: 300px; height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,245,255,0.15) 0%, transparent 70%);
-    transform: translate(-50%, -50%);
-    transition: opacity 0.3s;
-    mix-blend-mode: screen;
-  }
-
-  /* Layout principal */
-  .stage {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    text-align: center;
-    position: relative;
-  }
-
-  /* Título cinematográfico */
-  .pre-title {
-    font-size: clamp(0.85rem, 1.5vw, 1rem);
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 1s ease-out 0.3s forwards;
-    text-shadow: 0 0 20px rgba(0,245,255,0.5);
-  }
-
-  .title {
-    font-size: clamp(3rem, 12vw, 9rem);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, #ff006e 0%, #ffbe0b 35%, #00f5ff 70%, #b829ff 100%);
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: fadeUp 1.2s ease-out 0.6s forwards, gradient 8s ease-in-out infinite;
-    opacity: 0;
-    filter: drop-shadow(0 0 40px rgba(255,0,110,0.3));
-  }
-
-  .subtitle {
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    font-weight: 300;
-    color: var(--muted);
-    margin: 1.5rem auto 3rem;
-    max-width: 700px;
-    line-height: 1.5;
-    opacity: 0;
-    animation: fadeUp 1.2s ease-out 0.9s forwards;
-  }
-
-  .subtitle strong {
-    color: var(--text);
-    font-weight: 600;
-    background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* Cards de features */
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-    max-width: 1100px;
-    width: 100%;
-    margin-top: 2rem;
-    opacity: 0;
-    animation: fadeUp 1.2s ease-out 1.2s forwards;
-  }
-
-  .card {
-    padding: 1.8rem 1.5rem;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s;
-    cursor: pointer;
-    text-align: left;
-  }
-
-  .card:hover {
-    transform: translateY(-6px) scale(1.02);
-    border-color: var(--accent-2);
-    box-shadow: 0 20px 60px -20px rgba(0,245,255,0.4);
-  }
-
-  .card-icon {
-    font-size: 2rem;
-    margin-bottom: 0.8rem;
-    display: block;
-  }
-
-  .card-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin-bottom: 0.4rem;
-    color: var(--text);
-  }
-
-  .card-text {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* Status bar */
-  .status {
-    margin-top: 4rem;
-    padding: 1rem 2rem;
-    background: rgba(0,245,255,0.05);
-    border: 1px solid rgba(0,245,255,0.2);
-    border-radius: 100px;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 0.85rem;
-    color: var(--accent-2);
-    opacity: 0;
-    animation: fadeUp 1.2s ease-out 1.5s forwards;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .pulse {
-    width: 10px; height: 10px;
-    background: #00ff88;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #00ff88;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50%      { transform: scale(1.3); opacity: 0.7; }
-  }
-
-  /* Animações */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes gradient {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  /* Footer */
-  footer {
-    padding: 2rem;
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    opacity: 0;
-    animation: fadeUp 1.2s ease-out 1.8s forwards;
-  }
-
-  footer a {
-    color: var(--accent-2);
-    text-decoration: none;
-    border-bottom: 1px dashed var(--accent-2);
-    transition: color 0.3s;
-  }
-
-  /* Mobile */
-  @media (max-width: 600px) {
-    .pre-title { letter-spacing: 0.3em; }
-    .features { gap: 1rem; }
-    .card { padding: 1.2rem; }
-  }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg-1:#050216;--bg-2:#0d0426;--bg-3:#1a0a3d;--a1:#ff006e;--a2:#00f5ff;--a3:#ffbe0b;--text:#f8f7ff;--muted:#b8b5d4}
+html{background:var(--bg-1);color-scheme:dark}
+body{font:300 16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh;display:grid;place-items:center;text-align:center;padding:1.5rem;overflow-x:hidden}
+main{max-width:900px;width:100%}
+.cosmos{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 10%,rgba(255,0,110,.25),transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(0,245,255,.2),transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(255,190,11,.1),transparent 60%),linear-gradient(180deg,var(--bg-1),var(--bg-2) 50%,var(--bg-3));animation:s 20s ease-in-out infinite alternate}
+@keyframes s{to{transform:scale(1.05) rotate(.5deg)}}
+h1{font:900 clamp(2.5rem,10vw,7rem)/.95 system-ui,sans-serif;letter-spacing:-.04em;background:linear-gradient(135deg,#ff006e,#ffbe0b 35%,#00f5ff 70%,#b829ff);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 20s ease-in-out infinite alternate,g 8s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(255,0,110,.3))}
+@keyframes g{50%,to{background-position:100% 50%}}
+h2{font-size:clamp(1rem,2.5vw,1.5rem);font-weight:300;color:var(--muted);margin:1rem auto 2rem;max-width:600px}
+h2 b{color:var(--text);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem}
+.card{padding:1.2rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;text-align:left;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;contain:layout style}
+.card:hover{transform:translateY(-3px);border-color:var(--a2)}
+.card h3{font-size:.95rem;margin-bottom:.3rem}
+.card p{font-size:.8rem;color:var(--muted)}
+.status{margin-top:2rem;padding:.6rem 1.2rem;background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.2);border-radius:100px;font:13px ui-monospace,monospace;color:var(--a2);display:inline-flex;align-items:center;gap:.5rem}
+.dot{width:8px;height:8px;background:#00ff88;border-radius:50%;box-shadow:0 0 8px #00ff88;animation:p 2s infinite}
+@keyframes p{50%{transform:scale(1.3);opacity:.7}}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:0;animation:t 4s ease-in-out infinite}
+@keyframes t{50%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
-  <div class="cosmos"></div>
-  <div class="stars" id="stars"></div>
-  <div class="glow" id="glow"></div>
-
-  <main class="stage">
-    <p class="pre-title">✦ Hermes Agent • brunaia ✦</p>
-    <h1 class="title">Bem-vinda,<br>Bruna.</h1>
-    <p class="subtitle">
-      Você não tá usando uma <strong>IA de mentirinha</strong>.<br>
-      Você tá no comando de uma stack local com <strong>Qdrant, RAG, voz, voz neural, SSH, SSL, GPU</strong> — e isso é só o começo.
-    </p>
-
-    <section class="features">
-      <div class="card">
-        <span class="card-icon">🧠</span>
-        <div class="card-title">RAG Real</div>
-        <div class="card-text">Busca híbrida (semântica + lexical) em vault Obsidian, com citações literais e recusa honesta.</div>
-      </div>
-      <div class="card">
-        <span class="card-icon">🎙️</span>
-        <div class="card-title">Voz Neural</div>
-        <div class="card-text">Francisca, Antonio ou Thalita — síntese de voz pt-BR local. Whisper entende o que tu falar.</div>
-      </div>
-      <div class="card">
-        <span class="card-icon">🗄️</span>
-        <div class="card-title">Postgres + Qdrant</div>
-        <div class="card-text">Banco relacional e banco vetorial, tudo local, tudo sob teu controle. Sem cloud pay-to-play.</div>
-      </div>
-      <div class="card">
-        <span class="card-icon">🔐</span>
-        <div class="card-title">SSL + SSH + Apps</div>
-        <div class="card-text">Apps publicadas em 8100-8199 com HTTPS auto-assinado confiável, deploy via Coolify.</div>
-      </div>
-    </section>
-
-    <div class="status">
-      <span class="pulse"></span>
-      <span>SISTEMA ATIVO • brunaia • 192.168.2.155</span>
-    </div>
-  </main>
-
-  <footer>
-    Construído com Hermes Agent v0.18.2 • rodando 100% local • <a href="#" onclick="event.preventDefault(); this.textContent='🚀 bruna.br';">2026</a>
-  </footer>
-
-  <script>
-    // Gerar estrelas aleatórias
-    const starsContainer = document.getElementById('stars');
-    for (let i = 0; i < 80; i++) {
-      const star = document.createElement('div');
-      star.className = 'star';
-      const size = Math.random() * 2 + 0.5;
-      star.style.width = size + 'px';
-      star.style.height = size + 'px';
-      star.style.left = Math.random() * 100 + '%';
-      star.style.top = Math.random() * 100 + '%';
-      star.style.animationDelay = Math.random() * 4 + 's';
-      star.style.animationDuration = (Math.random() * 3 + 3) + 's';
-      starsContainer.appendChild(star);
-    }
-
-    // Glow que segue o cursor
-    const glow = document.getElementById('glow');
-    let targetX = window.innerWidth / 2;
-    let targetY = window.innerHeight / 2;
-    let curX = targetX, curY = targetY;
-
-    document.addEventListener('mousemove', (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-    });
-
-    function animate() {
-      curX += (targetX - curX) * 0.08;
-      curY += (targetY - curY) * 0.08;
-      glow.style.left = curX + 'px';
-      glow.style.top = curY + 'px';
-      requestAnimationFrame(animate);
-    }
-    animate();
-
-    // Esconder glow no mobile (sem cursor)
-    if ('ontouchstart' in window) {
-      glow.style.display = 'none';
-    }
-
-    // Easter egg: clique 5x no título
-    let clicks = 0;
-    document.querySelector('.title').addEventListener('click', () => {
-      clicks++;
-      if (clicks >= 5) {
-        document.body.style.animation = 'cosmosShift 0.5s ease-in-out infinite';
-        setTimeout(() => { document.body.style.animation = ''; }, 3000);
-        clicks = 0;
-      }
-    });
-  </script>
+<div class="cosmos"></div>
+<div class="stars" id="s"></div>
+<main>
+<h1>Bem-vinda, Bruna.</h1>
+<h2>Você não tá usando uma <b>IA de mentirinha</b>. Tá no comando de <b>Qdrant, RAG, voz, SSH, SSL, GPU</b>.</h2>
+<section class="cards" aria-label="Recursos">
+<article class="card"><h3>🧠 RAG Real</h3><p>Busca híbrida com citações literais.</p></article>
+<article class="card"><h3>🎙️ Voz Neural</h3><p>Francisca, Antonio ou Thalita.</p></article>
+<article class="card"><h3>🗄️ Postgres + Qdrant</h3><p>Banco local sob teu controle.</p></article>
+<article class="card"><h3>🔐 SSL + SSH + Apps</h3><p>Apps em 8100-8199 com HTTPS.</p></article>
+</section>
+<div class="status" role="status"><span class="dot"></span><span>brunaia · 192.168.2.155</span></div>
+</main>
+<script defer>
+// Estrelas (não-crítico, defer carrega depois do HTML)
+(function(){var s=document.getElementById("s");if(!s)return;var f=document.createDocumentFragment();
+for(var i=0;i<60;i++){var d=document.createElement("div");d.className="star";
+var sz=Math.random()*1.8+.5;d.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;animation-delay:"+Math.random()*4+"s;animation-duration:"+(Math.random()*3+3)+"s";
+f.appendChild(d)}s.appendChild(f)})();
+</script>
 </body>
 </html>
