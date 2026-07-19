@@ -1,0 +1,19 @@
+# Build artifacts
+*.log
+logs/
+nginx-docker.conf
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
